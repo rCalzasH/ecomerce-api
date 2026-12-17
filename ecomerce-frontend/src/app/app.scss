@@ -1,0 +1,132 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  padding: 0.75rem max(var(--margen), (100vw - var(--ancho)) / 2 + var(--margen));
+  background: var(--papel);
+  border-bottom: 2px solid var(--tinta);
+}
+
+.rotulo {
+  font-family: var(--letra-cartel);
+  font-size: 1.5rem;
+  font-stretch: 150%;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+
+  a,
+  button {
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .activo {
+    background: var(--amarillo);
+  }
+}
+
+.usuario {
+  max-width: 14rem;
+  margin-left: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cesta {
+  gap: 0.6rem;
+}
+
+.unidades {
+  min-width: 1.6rem;
+  padding-inline: 0.35rem;
+  background: var(--amarillo);
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+main {
+  flex: 1;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+footer {
+  padding: 1.5rem var(--margen);
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.saltar {
+  position: absolute;
+  z-index: 2;
+  padding: 0.75rem 1rem;
+  background: var(--tinta);
+  color: var(--papel);
+
+  &:not(:focus) {
+    transform: translateY(-110%);
+  }
+}
+
+@media (max-width: 52rem) {
+  header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 0.75rem;
+  }
+
+  .rotulo {
+    font-size: clamp(0.95rem, 4.6vw, 1.25rem);
+  }
+
+  nav {
+    flex-basis: 100%;
+    order: 1;
+    justify-content: flex-start;
+    margin-inline: -0.6rem;
+
+    a,
+    button {
+      padding-inline: 0.6rem;
+    }
+  }
+
+  .usuario {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-left: auto;
+  }
+}

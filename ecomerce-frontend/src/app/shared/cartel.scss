@@ -1,0 +1,78 @@
+:host {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.1rem;
+  background: var(--cartulina);
+  // Cartulina cortada a tijera: ningún lado queda del todo recto.
+  clip-path: polygon(0 0.5%, 99.3% 0, 100% 99.2%, 0.7% 100%);
+}
+
+:host(.amarillo) {
+  --cartulina: var(--amarillo);
+}
+:host(.rosa) {
+  --cartulina: var(--rosa);
+}
+:host(.verde) {
+  --cartulina: var(--verde);
+}
+:host(.naranja) {
+  --cartulina: var(--naranja);
+}
+
+.nombre {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.precio {
+  // Cuerpo (en % del ancho) y estirado medidos para que el precio ocupe todo el cartel.
+  --cuerpo: 61;
+  --estirado: 150%;
+  display: flex;
+  align-items: flex-start;
+  margin-block: auto;
+  font-family: var(--letra-cartel);
+  font-size: calc(var(--cuerpo) * 1cqi);
+  font-stretch: var(--estirado);
+  font-weight: 900;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.resto {
+  display: grid;
+  gap: 0.12em;
+  margin-left: 0.12em;
+  font-size: 0.36em;
+  font-stretch: 100%;
+}
+
+[data-cifras='2'] {
+  --cuerpo: 46;
+  --estirado: 110%;
+}
+[data-cifras='3'] {
+  --cuerpo: 42;
+  --estirado: 80%;
+}
+[data-cifras='4'] {
+  --cuerpo: 37;
+  --estirado: 65%;
+}
+[data-cifras='5'] {
+  --cuerpo: 37;
+  --estirado: 50%;
+}
+[data-cifras='6'] {
+  --cuerpo: 32.5;
+  --estirado: 50%;
+}
+[data-cifras='7'] {
+  --cuerpo: 27.5;
+  --estirado: 50%;
+}

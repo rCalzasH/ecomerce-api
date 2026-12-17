@@ -1,0 +1,9 @@
+<div class="nombre"><ng-content select="[nombre]" /></div>
+<p class="precio" [attr.data-cifras]="cifras()">
+  <span class="solo-lectores">{{ precio() | currency: 'EUR' }}</span>
+  <span class="euros" aria-hidden="true">{{ euros() }}</span>
+  <span class="resto" aria-hidden="true"
+    ><span>{{ centimos() }}</span><span>€</span></span
+  >
+</p>
+<ng-content />

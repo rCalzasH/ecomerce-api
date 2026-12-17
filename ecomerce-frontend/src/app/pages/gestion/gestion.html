@@ -1,0 +1,96 @@
+<div class="pagina">
+  <h1>Gestionar productos</h1>
+
+  <section class="nuevo">
+    <form #directiva="ngForm" [formGroup]="form" (ngSubmit)="crear(directiva)" novalidate>
+      <h2>Añadir un producto</h2>
+      @let nombre = form.controls.nombre;
+      @let precio = form.controls.precio;
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          autocomplete="off"
+          formControlName="nombre"
+          aria-describedby="nombre-error"
+          [attr.aria-invalid]="nombre.touched && nombre.invalid"
+        />
+        <span id="nombre-error" class="error">
+          @if (nombre.touched && nombre.invalid) {
+            Escribe el nombre del producto.
+          }
+        </span>
+      </div>
+      <div class="campo">
+        <label for="precio">Precio en euros</label>
+        <input
+          id="precio"
+          type="number"
+          inputmode="decimal"
+          min="0.01"
+          step="0.01"
+          formControlName="precio"
+          aria-describedby="precio-error"
+          [attr.aria-invalid]="precio.touched && precio.invalid"
+        />
+        <span id="precio-error" class="error">
+          @if (precio.touched && precio.invalid) {
+            Escribe un precio entre 0,01 € y 9.999.999 €.
+          }
+        </span>
+      </div>
+      <div class="campo">
+        <label for="descripcion">Descripción (opcional)</label>
+        <textarea id="descripcion" rows="3" formControlName="descripcion"></textarea>
+      </div>
+      <button class="boton" [disabled]="enviando()">Añadir producto</button>
+    </form>
+
+    <app-cartel
+      aria-label="Vista previa del cartel"
+      role="group"
+      [precio]="vistaPrevia().precio"
+      [color]="vistaPrevia().color"
+    >
+      <span nombre>{{ vistaPrevia().nombre }}</span>
+    </app-cartel>
+  </section>
+
+  <p class="aviso" role="status">{{ aviso() }}</p>
+  <p class="error" role="alert">{{ error() }}</p>
+
+  <section>
+    <h2>En la tienda</h2>
+    @if (catalogo.estado() === 'error') {
+      <p>
+        No hay conexión con la tienda.
+        <button type="button" class="enlace" (click)="catalogo.cargar()">Reintentar</button>
+      </p>
+    } @else if (catalogo.estado() === 'cargando') {
+      <p>Cargando productos…</p>
+    } @else {
+      <ul>
+        @for (producto of catalogo.productos(); track producto.id) {
+          <li>
+            <span class="nombre">{{ producto.nombre }}</span>
+            <span class="precio">{{ producto.precio | currency: 'EUR' }}</span>
+            <span class="acciones">
+              @if (porBorrar() === producto.id) {
+                <button type="button" class="enlace peligro" (click)="borrar(producto)">
+                  Sí, borrar
+                </button>
+                <button type="button" class="enlace" (click)="porBorrar.set(null)">Cancelar</button>
+              } @else {
+                <button type="button" class="enlace" (click)="porBorrar.set(producto.id)">
+                  Borrar<span class="solo-lectores"> {{ producto.nombre }}</span>
+                </button>
+              }
+            </span>
+          </li>
+        } @empty {
+          <li>Todavía no hay productos. Añade el primero con el formulario.</li>
+        }
+      </ul>
+    }
+  </section>
+</div>

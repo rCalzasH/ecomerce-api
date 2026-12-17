@@ -1,0 +1,23 @@
+h1 {
+  margin-bottom: 1.5rem;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.buscar {
+  flex: 1 1 18rem;
+}
+
+.ayuda {
+  margin-block: 1rem;
+}
+
+.vacio {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}

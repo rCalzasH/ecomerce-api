@@ -1,0 +1,37 @@
+<a class="saltar" href="#contenido" (click)="contenido.focus(); $event.preventDefault()">
+  Saltar al contenido
+</a>
+
+<header>
+  <a class="rotulo" routerLink="/inicio">Super Chachi</a>
+
+  <nav aria-label="Principal">
+    <a routerLink="/productos" routerLinkActive="activo" ariaCurrentWhenActive="page">Productos</a>
+    @if (sesion.puedeGestionar()) {
+      <a routerLink="/gestion" routerLinkActive="activo" ariaCurrentWhenActive="page">Gestionar</a>
+    }
+    @if (sesion.usuario(); as usuario) {
+      <span class="usuario">Hola, {{ usuario.name }}</span>
+      <button type="button" (click)="salir()">Salir</button>
+    } @else {
+      <a routerLink="/logIn" routerLinkActive="activo" ariaCurrentWhenActive="page">Entrar</a>
+      <a routerLink="/register" routerLinkActive="activo" ariaCurrentWhenActive="page">
+        Crear cuenta
+      </a>
+    }
+  </nav>
+
+  <a class="boton cesta" routerLink="/cesta">
+    Cesta
+    <span class="unidades">{{ cesta.unidades() }}</span>
+    <span class="solo-lectores">{{ cesta.unidades() === 1 ? 'artículo' : 'artículos' }}</span>
+  </a>
+</header>
+
+<main id="contenido" #contenido tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer>
+  <p>© 2026 Super Chachi, por ACC&amp;RCH</p>
+</footer>

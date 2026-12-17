@@ -1,0 +1,83 @@
+h1 {
+  margin-bottom: 2rem;
+}
+
+.nuevo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+form {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.campo {
+  width: 100%;
+}
+
+app-cartel {
+  align-self: center;
+  min-height: 18rem;
+}
+
+.error:empty {
+  display: none;
+}
+
+.aviso {
+  min-height: 1.5rem;
+  margin-block: 1.5rem;
+  font-weight: 650;
+}
+
+ul {
+  margin-top: 1rem;
+}
+
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.6rem;
+  border-bottom: 2px dashed var(--baldosa);
+}
+
+.nombre {
+  flex: 1 1 10rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.precio {
+  font-variant-numeric: tabular-nums;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  min-width: 10rem;
+}
+
+.enlace {
+  min-height: 2.5rem;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.peligro {
+  color: var(--error);
+  font-weight: 650;
+}
+
+@media (max-width: 52rem) {
+  .nuevo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

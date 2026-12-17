@@ -1,0 +1,47 @@
+<div class="pagina">
+  <h1>Tu cesta</h1>
+  <app-estado-catalogo>
+    @if (cesta.lineas().length) {
+      <ul>
+        @for (linea of cesta.lineas(); track linea.producto.id) {
+          <li>
+            <span class="color" [style.background]="'var(--' + color(linea.producto.id) + ')'"></span>
+            <div class="nombre">
+              <a [routerLink]="['/productos', linea.producto.id]">{{ linea.producto.nombre }}</a>
+              <span class="ayuda">{{ linea.producto.precio | currency: 'EUR' }} la unidad</span>
+            </div>
+            <div class="cantidad" role="group" [attr.aria-label]="'Cantidad de ' + linea.producto.nombre">
+              <button
+                type="button"
+                aria-label="Quitar uno"
+                (click)="cesta.fijar(linea.producto.id, linea.cantidad - 1)"
+              >
+                −
+              </button>
+              <span role="status">{{ linea.cantidad }}</span>
+              <button type="button" aria-label="Añadir uno" (click)="cesta.anadir(linea.producto.id)">
+                +
+              </button>
+            </div>
+            <strong class="importe">{{ linea.importe / 100 | currency: 'EUR' }}</strong>
+            <button type="button" class="quitar" (click)="cesta.quitar(linea.producto.id)">
+              Quitar<span class="solo-lectores"> {{ linea.producto.nombre }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+      <div class="total">
+        <span>Total</span>
+        <strong>{{ cesta.total() | currency: 'EUR' }}</strong>
+      </div>
+      <p class="ayuda nota">
+        Todavía no se pueden hacer pedidos desde la web. Tu cesta queda guardada en este navegador.
+      </p>
+    } @else {
+      <div class="vacia">
+        <p>Aún no has añadido nada.</p>
+        <a class="boton" routerLink="/productos">Ver productos</a>
+      </div>
+    }
+  </app-estado-catalogo>
+</div>

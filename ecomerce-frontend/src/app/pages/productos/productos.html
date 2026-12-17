@@ -1,0 +1,33 @@
+<div class="pagina">
+  <h1>Productos</h1>
+  <app-estado-catalogo>
+    <div class="filtros">
+      <div class="campo buscar">
+        <label for="busqueda">Buscar</label>
+        <input id="busqueda" type="search" autocomplete="off" [(ngModel)]="busqueda" />
+      </div>
+      <div class="campo">
+        <label for="orden">Ordenar por</label>
+        <select id="orden" [(ngModel)]="orden">
+          <option value="nuevos">Más nuevos</option>
+          <option value="baratos">Precio, de menor a mayor</option>
+          <option value="caros">Precio, de mayor a menor</option>
+          <option value="nombre">Nombre</option>
+        </select>
+      </div>
+    </div>
+    <p class="ayuda" role="status">
+      {{ visibles().length }} {{ visibles().length === 1 ? 'producto' : 'productos' }}
+    </p>
+    @if (visibles().length) {
+      <app-muro [productos]="visibles()" />
+    } @else {
+      <div class="vacio">
+        <p>No hay nada que coincida con «{{ busqueda() }}».</p>
+        <button type="button" class="boton boton-claro" (click)="busqueda.set('')">
+          Borrar la búsqueda
+        </button>
+      </div>
+    }
+  </app-estado-catalogo>
+</div>

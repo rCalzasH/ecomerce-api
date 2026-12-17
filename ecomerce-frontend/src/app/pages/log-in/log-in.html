@@ -1,0 +1,45 @@
+<div class="pagina">
+  <form [formGroup]="form" (ngSubmit)="entrar()" novalidate>
+    <h1>Entrar</h1>
+    @let email = form.controls.email;
+    @let password = form.controls.password;
+    <div class="campo">
+      <label for="email">Correo electrónico</label>
+      <input
+        id="email"
+        type="email"
+        autocomplete="email"
+        formControlName="email"
+        aria-describedby="email-error"
+        [attr.aria-invalid]="email.touched && email.invalid"
+      />
+      <span id="email-error" class="error">
+        @if (email.touched && email.invalid) {
+          Escribe un correo válido, como ana&#64;ejemplo.com.
+        }
+      </span>
+    </div>
+    <div class="campo">
+      <label for="password">Contraseña</label>
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        formControlName="password"
+        aria-describedby="password-error"
+        [attr.aria-invalid]="password.touched && password.invalid"
+      />
+      <span id="password-error" class="error">
+        @if (password.touched && password.invalid) {
+          Escribe tu contraseña.
+        }
+      </span>
+    </div>
+    <p class="error" role="alert">{{ error() }}</p>
+    <button class="boton" [disabled]="enviando()">Entrar</button>
+    <p>
+      ¿No tienes cuenta?
+      <a routerLink="/register" queryParamsHandling="preserve">Crear cuenta</a>
+    </p>
+  </form>
+</div>

@@ -1,0 +1,23 @@
+<div class="pagina">
+  <app-estado-catalogo>
+    @if (masBarato(); as producto) {
+      <section class="portada">
+        <div class="texto">
+          <h1>El precio más bajo del súper</h1>
+          <p>Ahora mismo, nada cuesta menos que esto: {{ producto.nombre }}.</p>
+          <a class="boton boton-claro" routerLink="/productos">Ver todos los productos</a>
+        </div>
+        <app-cartel [precio]="producto.precio" [color]="color(producto.id)">
+          <a nombre [routerLink]="['/productos', producto.id]">{{ producto.nombre }}</a>
+          <app-boton-cesta [producto]="producto" />
+        </app-cartel>
+      </section>
+    }
+    @if (novedades().length) {
+      <section class="novedades">
+        <h2>Recién llegados</h2>
+        <app-muro [productos]="novedades()" />
+      </section>
+    }
+  </app-estado-catalogo>
+</div>

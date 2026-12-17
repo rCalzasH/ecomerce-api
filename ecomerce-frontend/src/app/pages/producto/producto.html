@@ -1,0 +1,25 @@
+<div class="pagina">
+  <app-estado-catalogo>
+    @if (producto(); as producto) {
+      <article>
+        <app-cartel [precio]="producto.precio" [color]="color(producto.id)" />
+        <div class="detalle">
+          <h1>{{ producto.nombre }}</h1>
+          @if (producto.descripcion) {
+            <p class="descripcion">{{ producto.descripcion }}</p>
+          } @else {
+            <p class="ayuda">Este producto no tiene descripción.</p>
+          }
+          <app-boton-cesta [producto]="producto" />
+          <a routerLink="/productos">Volver a productos</a>
+        </div>
+      </article>
+    } @else {
+      <div class="detalle">
+        <h1>Este producto ya no está</h1>
+        <p>Puede que se haya retirado de la tienda.</p>
+        <a class="boton" routerLink="/productos">Ver todos los productos</a>
+      </div>
+    }
+  </app-estado-catalogo>
+</div>

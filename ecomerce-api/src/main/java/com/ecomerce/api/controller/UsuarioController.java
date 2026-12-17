@@ -34,6 +34,7 @@ public class UsuarioController{
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
     }
+    @PostMapping("/login")
     public ResponseEntity<Usuario> Login(@RequestParam String password,@RequestParam String email){
         
         Optional<Usuario> user=usuarioService.findByEmail(email);
